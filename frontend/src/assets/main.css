@@ -1,0 +1,109 @@
+body {
+  margin: 16px;
+  font-family: "Times New Roman", Times, serif;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.top-nav {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.top-nav a {
+  color: #551a8b;
+  text-decoration: underline;
+}
+
+.section-block {
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 2em;
+  margin: 0.67em 0 0.4em 0;
+}
+
+h2 {
+  font-size: 1.5em;
+  margin: 0.75em 0 0.4em 0;
+}
+
+.form-row {
+  margin-bottom: 4px;
+}
+
+input,
+select,
+button {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  padding: 2px 6px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.inline-btn {
+  margin-left: 6px;
+}
+
+.classic-table {
+  margin-top: 6px;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.classic-table th,
+.classic-table td {
+  padding: 3px 6px;
+  text-align: left;
+}
+
+.classic-table th {
+  text-align: center;
+  font-weight: bold;
+}
+
+.alerts-wrapper {
+  margin: 10px 0;
+  max-width: 600px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.alert-error {
+  background-color: #fef2f2;
+  border: 1px solid #ef4444;
+  color: #991b1b;
+}
+
+.alert-success {
+  background-color: #ecfdf5;
+  border: 1px solid #10b981;
+  color: #065f46;
+}
+
+.alert-close {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.error-text {
+  color: #b91c1c;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  margin: 4px 0;
+}
