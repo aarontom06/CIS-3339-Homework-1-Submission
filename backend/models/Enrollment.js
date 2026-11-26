@@ -17,6 +17,7 @@ const enrollmentSchema = new mongoose.Schema(
     timestamps: true
   }
 );
+// A student can take different courses, but cannot enroll in the same course twice
 
 enrollmentSchema.index({ student: 1, course: 1 }, { unique: true });
 

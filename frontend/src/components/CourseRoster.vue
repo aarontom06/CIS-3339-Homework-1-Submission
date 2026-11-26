@@ -24,6 +24,10 @@ const emit = defineEmits(['select-course']);
 
 const localCourseId = ref(props.selectedCourseId);
 
+
+// Keep the dropdown updated when the selected course changes in the store
+
+
 watch(
   () => props.selectedCourseId,
   (newVal) => {

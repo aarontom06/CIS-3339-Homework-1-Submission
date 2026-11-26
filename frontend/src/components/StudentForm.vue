@@ -8,6 +8,10 @@ defineProps({
   }
 });
 
+
+// Send the form data to the parent. The parent resets the form only after saving succeeds
+
+
 const emit = defineEmits(['submit-student']);
 
 const form = reactive({

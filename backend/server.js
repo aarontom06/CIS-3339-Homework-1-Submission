@@ -28,6 +28,10 @@ const MONGODB_URI =
 app.use(cors());
 app.use(express.json());
 
+
+// Handle duplicate records and validation errors without sending database details to the browser
+
+
 function handleDatabaseError(err, res, duplicateMessage) {
   if (err && err.code === 11000) {
     return res.status(409).json({
@@ -121,9 +125,7 @@ app.delete('/api/students/:id', async (req, res) => {
   }
 });
 
-// ==========================================
 // LEGACY STUDENT ENDPOINTS
-// ==========================================
 
 app.post('/find-student', async (req, res) => {
   try {
@@ -188,9 +190,7 @@ app.post('/delete-student', async (req, res) => {
   }
 });
 
-// ==========================================
 // COURSE ENDPOINTS (/api/courses)
-// ==========================================
 
 app.get('/api/courses', async (req, res) => {
   try {
@@ -248,6 +248,8 @@ app.delete('/api/courses/:id', async (req, res) => {
       return res.status(404).json({ error: 'Course not found.' });
     }
 
+// Remove this student's enrollments before deleting the student record
+
     const deletedEnrollments = await Enrollment.deleteMany({ course: course._id });
     await Course.deleteOne({ _id: course._id });
 
@@ -290,6 +292,8 @@ app.get('/api/enrollments', async (req, res) => {
     return handleDatabaseError(err, res);
   }
 });
+
+// Check that both records exist before creating the enrollment.
 
 app.post('/api/enrollments', async (req, res) => {
   try {
@@ -398,6 +402,8 @@ const distPath = path.resolve(__dirname, '../frontend/dist');
 if (fs.existsSync(distPath)) {
   app.use(express.static(distPath));
 
+// Return the Vue app when a routed page is refreshed directly in the browser
+
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api')) {
       return next();
@@ -409,6 +415,7 @@ if (fs.existsSync(distPath)) {
 async function startServer() {
   try {
     await mongoose.connect(MONGODB_URI);
+    // Wait for the model indexes so duplicate checks work on a new database
     await Promise.all([Student.init(), Course.init(), Enrollment.init()]);
     console.log(`Connected to MongoDB at ${MONGODB_URI}`);
 
